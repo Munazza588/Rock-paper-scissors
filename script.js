@@ -45,30 +45,92 @@ function playRound(humanChoice,computerChoice) {
     return message;
 }
 
-function playGame(hChoice,cChoice) {
-    let i =1
-    let humanScore = 0;
-    let computerScore = 0;
-    while(i <=5) {
-        let result = playRound(hChoice,cChoice);
-        console.log(result);
-        if(result[4] === "w") {
-            humanScore +=1;
-        }else {
-            computerScore +=1
-        }
-        i+=1;
-    }
-    if (humanScore > computerScore) {
-        return "human WON the game!!"
-    }else {
-        return "human LOST the game!!!"
-    }
-}
+let h_count= 0;
+let c_count = 0;
 
+function game(message) {
+    const parts = message.split(" ");
+        if (parts[1][0] === "w") {
+                h_count +=1;
+            }else {
+                c_count +=1;
+        }
+    return `human WINS are ${h_count} and computer WINS are ${c_count}`
+    }
+
+const rock = document.createElement("button");
+rock.textContent = "rock";
+const paper = document.createElement("button");
+paper.textContent = "paper";
+const scissors = document.createElement("button");
+scissors.textContent = "scissors";
+
+
+const body = document.querySelector("body");
+
+body.appendChild(rock);
+body.appendChild(paper);
+body.appendChild(scissors);
 
 
 let cChoice = getComputerChoice();
-let hChoice = getHumanChoice("paper");
-console.log(playGame(hChoice,cChoice));
+let message;
+let score;
+let winner;
+const result = document.createElement("div");
+body.appendChild(result);
+
+function checkLessThanFive() {
+    let displayResult;
+    if (h_count === 5 && c_count < 5) {
+        displayResult = "Result: YOU WIN!!"
+        h_count = 0;
+        c_count = 0;
+    }else if(h_count < 5 && c_count === 5) {
+        displayResult = "Result: YOU LOSE!!"
+        h_count = 0;
+        c_count = 0;
+    }
+    return displayResult;
+}
+result.style.whiteSpace = "pre-line";
+
+rock.addEventListener('click',function() {
+    message = playRound("rock",cChoice);
+    score = game(message);
+    winner = checkLessThanFive();
+    if (winner !== undefined) {
+            result.textContent = message + " " + score + "\n" + winner;
+    }else {
+            result.textContent = message + " " + score;
+    }
+});
+
+paper.addEventListener('click',function() {
+    message = playRound("paper",cChoice);
+    score = game(message);
+    winner = checkLessThanFive();
+    if (winner !== undefined) {
+            result.textContent = message + " " + score + "\n" + winner;
+    }else {
+            result.textContent = message + " " + score;
+    }
+});
+scissors.addEventListener('click',function() {
+    message = playRound("scissors",cChoice);
+    score = game(message);
+    winner = checkLessThanFive();
+    if (winner !== undefined) {
+            result.textContent = message + " " + score + "\n" + winner;
+    }else {
+            result.textContent = message + " " + score;
+    }
+});
+
+
+
+
+
+
+
 
